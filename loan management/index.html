@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanPro ADBMS - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fa-solid fa-landmark"></i>
+      <span>LoanPro</span>
+    </div>
+
+    <div class="sidebar-label">MAIN MODULES</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active" data-page="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-link" data-page="customers">
+        <i class="fa-solid fa-users"></i><span>Customers</span>
+      </a>
+      <a href="#" class="nav-link" data-page="loan-types">
+        <i class="fa-solid fa-tags"></i><span>Loan Types</span>
+      </a>
+      <a href="#" class="nav-link" data-page="loans">
+        <i class="fa-solid fa-file-invoice-dollar"></i><span>Loans</span>
+      </a>
+      <a href="#" class="nav-link" data-page="payments">
+        <i class="fa-solid fa-money-bill-wave"></i><span>Payments</span>
+      </a>
+      <a href="#" class="nav-link" data-page="documents">
+        <i class="fa-solid fa-folder-open"></i><span>Documents</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-label">ADBMS FEATURES</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link" data-page="reports">
+        <i class="fa-solid fa-chart-bar"></i><span>Reports</span>
+      </a>
+      <a href="#" class="nav-link" data-page="view-loan-summary">
+        <i class="fa-solid fa-eye"></i><span>View: Loan_Summary</span>
+      </a>
+      <a href="#" class="nav-link" data-page="subqueries">
+        <i class="fa-solid fa-filter"></i><span>Subqueries</span>
+      </a>
+      <a href="#" class="nav-link" data-page="transactions">
+        <i class="fa-solid fa-rotate"></i><span>Transactions</span>
+      </a>
+      <a href="#" class="nav-link" data-page="query-log">
+        <i class="fa-solid fa-scroll"></i><span>Query Log</span>
+      </a>
+      <a href="#" class="nav-link" data-page="schema">
+        <i class="fa-solid fa-database"></i><span>DB Schema</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-label">ACCOUNT</div>
+    <nav class="sidebar-nav">
+      <a href="login.html" class="nav-link nav-logout" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="app-main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="notif-icon">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-count" id="notifCount">0</span>
+        </div>
+        <div class="user-pill">
+          <div class="user-av" id="userAv">A</div>
+          <span id="userName">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== PAGE: DASHBOARD ===== -->
+    <section class="page active" id="page-dashboard">
+      <div class="stat-row">
+        <div class="stat-box s-blue">
+          <div class="stat-ic"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-txt"><p>Total Customers</p><h2 id="st-customers">0</h2></div>
+        </div>
+        <div class="stat-box s-green">
+          <div class="stat-ic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <div class="stat-txt"><p>Total Loans</p><h2 id="st-loans">0</h2></div>
+        </div>
+        <div class="stat-box s-orange">
+          <div class="stat-ic"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="stat-txt"><p>Pending Loans</p><h2 id="st-pending">0</h2></div>
+        </div>
+        <div class="stat-box s-purple">
+          <div class="stat-ic"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <div class="stat-txt"><p>Total Payments</p><h2 id="st-payments">0</h2></div>
+        </div>
+        <div class="stat-box s-red">
+          <div class="stat-ic"><i class="fa-solid fa-wallet"></i></div>
+          <div class="stat-txt"><p>Total Disbursed</p><h2 id="st-disbursed">$0</h2></div>
+        </div>
+        <div class="stat-box s-teal">
+          <div class="stat-ic"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-txt"><p>Total Collected</p><h2 id="st-collected">$0</h2></div>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Loans</h3></div>
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead><tr><th>Loan ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="dash-recent-loans"><tr><td colspan="6" class="no-data">No loans yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-chart-pie"></i> Loan Status Breakdown</h3></div>
+          <div class="status-breakdown" id="statusBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: CUSTOMERS ===== -->
+    <section class="page" id="page-customers">
+      <div class="card form-card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-user-plus"></i> Register Customer</h3>
+          <span class="sql-tag">INSERT INTO CUSTOMER</span>
+        </div>
+        <form id="customerForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="c-name">Customer Name <span class="req">*</span></label>
+              <input type="text" id="c-name" placeholder="Full name" />
+              <span class="field-err" id="err-c-name"></span>
+            </div>
+            <div class="field-group">
+              <label for="c-phone">Phone <span class="req" id="c-phone-required" hidden>*</span></label>
+              <input type="tel" id="c-phone" placeholder="Phone number" />
+            </div>
+            <div class="field-group">
+              <label for="c-email">Email <span class="req">*</span></label>
+              <input type="email" id="c-email" placeholder="Email address" />
+              <span class="field-err" id="err-c-email"></span>
+            </div>
+            <div class="field-group">
+              <label for="c-dob">Date of Birth <span class="req" id="c-dob-required" hidden>*</span></label>
+              <input type="date" id="c-dob" />
+            </div>
+            <div class="field-group">
+              <label for="c-address">Address</label>
+              <input type="text" id="c-address" placeholder="Home address" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-user-plus"></i> Register Customer
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-users"></i> All Customers</h3>
+          <input class="search-input" type="text" id="cust-search" placeholder="Search by name or email..." />
+        </div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Loans</th><th>Actions</th></tr></thead>
+            <tbody id="custBody"><tr><td colspan="7" class="no-data">No customers found.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: LOAN TYPES ===== -->
+    <section class="page" id="page-loan-types">
+      <div class="card form-card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-tag"></i> Add Loan Type</h3>
+          <span class="sql-tag">INSERT INTO LOAN_TYPE</span>
+        </div>
+        <form id="loanTypeForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="lt-name">Type Name <span class="req">*</span></label>
+              <input type="text" id="lt-name" placeholder="e.g. Personal Loan" />
+              <span class="field-err" id="err-lt-name"></span>
+            </div>
+            <div class="field-group">
+              <label for="lt-rate">Interest Rate (%) <span class="req">*</span></label>
+              <input type="number" id="lt-rate" placeholder="e.g. 7.5" step="0.1" min="0" />
+              <span class="field-err" id="err-lt-rate"></span>
+            </div>
+            <div class="field-group">
+              <label for="lt-max">Max Amount ($) <span class="req">*</span></label>
+              <input type="number" id="lt-max" placeholder="e.g. 500000" min="1" />
+              <span class="field-err" id="err-lt-max"></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Loan Type</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><i class="fa-solid fa-tags"></i> All Loan Types</h3></div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead><tr><th>ID</th><th>Type Name</th><th>Interest Rate</th><th>Max Amount</th><th>Actions</th></tr></thead>
+            <tbody id="ltBody"><tr><td colspan="5" class="no-data">No loan types.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: LOANS ===== -->
+    <section class="page" id="page-loans">
+      <div class="card form-card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-plus-circle"></i> Apply for Loan</h3>
+          <span class="sql-tag">INSERT INTO LOAN</span>
+        </div>
+        <form id="loanForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="l-customer">Customer <span class="req">*</span> <small>(FK → CUSTOMER)</small></label>
+              <select id="l-customer"><option value="">Select customer</option></select>
+              <span class="field-err" id="err-l-customer"></span>
+            </div>
+            <div class="field-group">
+              <label for="l-type">Loan Type <span class="req">*</span> <small>(FK → LOAN_TYPE)</small></label>
+              <select id="l-type"><option value="">Select loan type</option></select>
+              <span class="field-err" id="err-l-type"></span>
+            </div>
+            <div class="field-group">
+              <label for="l-amount">Loan Amount ($) <span class="req">*</span> <small>(CHECK > 0)</small></label>
+              <input type="number" id="l-amount" placeholder="e.g. 50000" min="1" />
+              <span class="field-err" id="err-l-amount"></span>
+            </div>
+            <div class="field-group">
+              <label for="l-term">Loan Term (Months) <small>(when supported by the database)</small></label>
+              <input type="number" id="l-term" placeholder="e.g. 24" min="1" />
+              <span class="field-err" id="err-l-term"></span>
+            </div>
+            <div class="field-group">
+              <label for="l-date">Application Date <span class="req">*</span></label>
+              <input type="date" id="l-date" />
+              <span class="field-err" id="err-l-date"></span>
+            </div>
+            <div class="field-group">
+              <label for="l-status">Status</label>
+              <select id="l-status">
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Apply for Loan</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-file-invoice-dollar"></i> All Loans</h3>
+          <div class="filter-bar">
+            <select id="loan-filter-status">
+              <option value="all">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Paid">Paid</option>
+            </select>
+            <input type="text" class="search-input" id="loan-search" placeholder="Search customer or type..." />
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead><tr><th>Loan ID</th><th>Customer</th><th>Loan Type</th><th>Amount</th><th>Term</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="loanBody"><tr><td colspan="8" class="no-data">No loans found.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tbl-footer" id="loanFooter"></div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: PAYMENTS ===== -->
+    <section class="page" id="page-payments">
+      <div class="card form-card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-money-bill-wave"></i> Record Payment</h3>
+          <span class="sql-tag">PROCEDURE: AddPayment(loan_id, amount)</span>
+        </div>
+        <form id="paymentForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="p-loan">Select Approved Loan <span class="req">*</span> <small>(FK → LOAN)</small></label>
+              <select id="p-loan"><option value="">Select a loan</option></select>
+              <span class="field-err" id="err-p-loan"></span>
+            </div>
+            <div class="field-group">
+              <label for="p-amount">Amount ($) <span class="req">*</span> <small>(CHECK > 0)</small></label>
+              <input type="number" id="p-amount" placeholder="Payment amount" min="0.01" step="0.01" />
+              <span class="field-err" id="err-p-amount"></span>
+            </div>
+            <div class="field-group">
+              <label for="p-date">Payment Date <span class="req">*</span></label>
+              <input type="date" id="p-date" />
+              <span class="field-err" id="err-p-date"></span>
+            </div>
+            <div class="field-group" id="pay-method-field" hidden>
+              <label for="p-method">Payment Method <span class="req">*</span></label>
+              <select id="p-method">
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Cash">Cash</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="p-status">Payment Status</label>
+              <select id="p-status">
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+          </div>
+          <!-- Loan info panel -->
+          <div class="loan-info-panel" id="loanInfoPanel" style="display:none">
+            <div class="lip-item"><span>Customer</span><strong id="lip-cust">--</strong></div>
+            <div class="lip-item"><span>Loan Type</span><strong id="lip-type">--</strong></div>
+            <div class="lip-item"><span>Loan Amount</span><strong id="lip-amount">--</strong></div>
+            <div class="lip-item"><span>Total Paid</span><strong id="lip-paid" class="c-green">--</strong></div>
+            <div class="lip-item"><span>Balance</span><strong id="lip-balance" class="c-red">--</strong></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-circle-check"></i> Record Payment
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Payment History</h3></div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead><tr><th>Pay ID</th><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="payBody"><tr><td colspan="6" class="no-data">No payments yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: DOCUMENTS ===== -->
+    <section class="page" id="page-documents">
+      <div class="card form-card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Document</h3>
+          <span class="sql-tag">INSERT INTO DOCUMENT</span>
+        </div>
+        <form id="docForm">
+          <div class="form-grid">
+            <div class="field-group" id="doc-loan-field">
+              <label for="d-loan">Select Loan <span class="req">*</span> <small>(FK → LOAN)</small></label>
+              <select id="d-loan"><option value="">Select a loan</option></select>
+              <span class="field-err" id="err-d-loan"></span>
+            </div>
+            <div class="field-group" id="doc-customer-field" hidden>
+              <label for="d-customer">Select Customer <span class="req">*</span> <small>(FK → CUSTOMER)</small></label>
+              <select id="d-customer"><option value="">Select a customer</option></select>
+            </div>
+            <div class="field-group">
+              <label for="d-type">Document Type <span class="req">*</span></label>
+              <select id="d-type">
+                <option value="">Select type</option>
+                <option value="ID Proof">ID Proof</option>
+                <option value="Address Proof">Address Proof</option>
+                <option value="Income Proof">Income Proof</option>
+                <option value="Bank Statement">Bank Statement</option>
+                <option value="Property Papers">Property Papers</option>
+                <option value="Business Proof">Business Proof</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Driving Licence">Driving Licence</option>
+                <option value="Passport">Passport</option>
+                <option value="Income Certificate">Income Certificate</option>
+                <option value="Salary Slip">Salary Slip</option>
+                <option value="Employment Certificate">Employment Certificate</option>
+                <option value="Loan Agreement">Loan Agreement</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-err" id="err-d-type"></span>
+            </div>
+            <div class="field-group" id="doc-file-field" hidden>
+              <label for="d-file">File Name <span class="req">*</span></label>
+              <input type="text" id="d-file" placeholder="e.g. income-proof.pdf" />
+              <small>This database stores the file name, not the file contents.</small>
+            </div>
+            <div class="field-group">
+              <label for="d-date">Submitted Date <span class="req">*</span></label>
+              <input type="date" id="d-date" />
+              <span class="field-err" id="err-d-date"></span>
+            </div>
+            <div class="field-group" id="doc-status-field">
+              <label for="d-status">Verification Status</label>
+              <select id="d-status">
+                <option value="Pending">Pending</option>
+                <option value="Verified">Verified</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field-group" id="doc-status-note" hidden>
+              <label>Verification Status</label>
+              <input type="text" value="Not tracked by this database" disabled />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload Document</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-folder-open"></i> All Documents</h3>
+          <select id="doc-filter">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Verified">Verified</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead><tr><th>Doc ID</th><th>Loan ID</th><th>Customer</th><th>Document Type</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="docBody"><tr><td colspan="7" class="no-data">No documents.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: REPORTS ===== -->
+    <section class="page" id="page-reports">
+      <div class="report-toolbar">
+        <div>
+          <h2>LoanPro Management Reports</h2>
+          <p>Export a printable snapshot of the current reports.</p>
+          <span id="reportGeneratedAt"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="exportReportsPdf">
+          <i class="fa-solid fa-file-pdf"></i> Export PDF
+        </button>
+      </div>
+      <div class="adbms-banner">
+        <i class="fa-solid fa-chart-bar"></i>
+        <span>Reports use COUNT, SUM, AVG aggregate functions with JOIN across CUSTOMER, LOAN_TYPE, LOAN, PAYMENT tables.</span>
+      </div>
+      <div class="report-grid">
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-calculator"></i> Aggregate Functions</h3></div>
+          <div class="agg-grid" id="aggGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-trophy"></i> Top Customers by Loans</h3><span class="sql-tag">COUNT() + GROUP BY</span></div>
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead><tr><th>Customer</th><th>Loan Count</th><th>Total Borrowed</th><th>Total Paid</th></tr></thead>
+              <tbody id="topCustBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-tags"></i> Loans by Type</h3><span class="sql-tag">JOIN LOAN + LOAN_TYPE</span></div>
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead><tr><th>Loan Type</th><th>Count</th><th>Total Amount</th><th>Avg Amount</th></tr></thead>
+              <tbody id="loanByTypeBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-list-check"></i> NULL Handling</h3><span class="sql-tag">IS NULL / IS NOT NULL</span></div>
+          <div class="null-report" id="nullReport"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: VIEW: LOAN_SUMMARY ===== -->
+    <section class="page" id="page-view-loan-summary">
+      <div class="adbms-banner">
+        <i class="fa-solid fa-eye"></i>
+        <span>VIEW: Loan_Summary — displays customer_name, loan_type, loan_amount, status and total_payment through one reusable JOIN query.</span>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-eye"></i> VIEW: Loan_Summary</h3>
+          <span class="sql-tag">SELECT FROM Loan_Summary</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dtbl">
+            <thead>
+              <tr><th>Loan ID</th><th>Customer</th><th>Loan Type</th><th>Rate %</th><th>Loan Amount</th><th>Total Paid</th><th>Balance</th><th>Status</th></tr>
+            </thead>
+            <tbody id="viewSummaryBody"><tr><td colspan="8" class="no-data">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: SUBQUERIES ===== -->
+    <section class="page" id="page-subqueries">
+      <div class="adbms-banner">
+        <i class="fa-solid fa-filter"></i>
+        <span>Nested queries and subqueries to find customers with above-average loan counts and loans above the average amount.</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fa-solid fa-users"></i> Customers Above Avg Loan Count</h3>
+            <span class="sql-tag">WHERE loan_count > (SELECT AVG...)</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead><tr><th>ID</th><th>Customer Name</th><th>Email</th><th>Loan Count</th></tr></thead>
+              <tbody id="subCustBody"><tr><td colspan="4" class="no-data">No results.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fa-solid fa-arrow-up"></i> Loans Above Average Amount</h3>
+            <span class="sql-tag">WHERE loan_amount > (SELECT AVG...)</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead><tr><th>Loan ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="subLoanBody"><tr><td colspan="5" class="no-data">No results.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-function"></i> FUNCTION: GetCustomerLoanCount(customer_id)</h3>
+          <span class="sql-tag">Returns total loans for a customer</span>
+        </div>
+        <div class="fn-panel">
+          <div class="field-group" style="max-width:280px">
+            <label for="fn-custId">Select Customer</label>
+            <select id="fn-custId"><option value="">Select customer</option></select>
+          </div>
+          <button class="btn btn-primary" id="fnRunBtn">
+            <i class="fa-solid fa-play"></i> Run Function
+          </button>
+          <div class="fn-result" id="fnResult" style="display:none">
+            <strong>Result: </strong><span id="fnResultVal">--</span> loans
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: TRANSACTIONS ===== -->
+    <section class="page" id="page-transactions">
+      <div class="adbms-banner">
+        <i class="fa-solid fa-rotate"></i>
+        <span>Transaction handling: BEGIN starts a transaction, COMMIT saves all changes, ROLLBACK undoes all changes if an error occurs. Ensures ACID properties.</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-rotate"></i> Manual Transaction Control</h3></div>
+          <div class="tx-area">
+            <div class="tx-status-row">
+              <div class="tx-indicator" id="txIndicator"></div>
+              <span id="txStatusText">No active transaction</span>
+            </div>
+            <div class="tx-btns">
+              <button class="btn btn-outline" id="txBegin"><i class="fa-solid fa-play"></i> BEGIN</button>
+              <button class="btn btn-primary" id="txCommit" disabled><i class="fa-solid fa-check"></i> COMMIT</button>
+              <button class="btn btn-danger" id="txRollback" disabled><i class="fa-solid fa-xmark"></i> ROLLBACK</button>
+            </div>
+            <div class="tx-log" id="txLog"><p class="tx-empty">Transaction log will appear here.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-bolt"></i> Registered Triggers</h3></div>
+          <div class="triggers-wrap" id="triggersWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: QUERY LOG ===== -->
+    <section class="page" id="page-query-log">
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fa-solid fa-scroll"></i> Query Log</h3>
+          <div class="filter-bar">
+            <select id="ql-op">
+              <option value="all">All Operations</option>
+              <option value="SELECT">SELECT</option>
+              <option value="INSERT">INSERT</option>
+              <option value="UPDATE">UPDATE</option>
+              <option value="DELETE">DELETE</option>
+              <option value="EXEC">EXEC (Proc)</option>
+              <option value="BEGIN">BEGIN</option>
+              <option value="COMMIT">COMMIT</option>
+              <option value="ROLLBACK">ROLLBACK</option>
+              <option value="TRIGGER">TRIGGER</option>
+              <option value="FUNCTION">FUNCTION</option>
+              <option value="SUBQUERY">SUBQUERY</option>
+            </select>
+            <button class="btn btn-outline" id="qlRefresh">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh
+            </button>
+          </div>
+        </div>
+        <div class="tbl-wrap ql-wrap">
+          <table class="dtbl">
+            <thead><tr><th>#</th><th>Time</th><th>Operation</th><th>Table</th><th>Detail</th></tr></thead>
+            <tbody id="qlBody"><tr><td colspan="5" class="no-data">No queries logged.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: DB SCHEMA ===== -->
+    <section class="page" id="page-schema">
+      <div class="adbms-banner">
+        <i class="fa-solid fa-database"></i>
+        <span>Relational Schema in 3NF: CUSTOMER(customer_id) → LOAN(customer_id); LOAN_TYPE(loan_type_id) → LOAN(loan_type_id); LOAN(loan_id) → PAYMENT(loan_id); LOAN(loan_id) → DOCUMENT(loan_id).</span>
+      </div>
+      <div class="schema-grid" id="schemaGrid"></div>
+    </section>
+
+  </div><!-- end app-main -->
+
+  <!-- TOAST -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Details</h3>
+        <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="mysql-db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanPro - Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-container">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <div class="auth-brand">
+        <i class="fa-solid fa-landmark"></i>
+        <span>LoanPro</span>
+      </div>
+      <h2>Loan Management System</h2>
+      <p class="auth-desc">Advanced Database Management System Practical — SQL-based loan tracking system with full ADBMS features.</p>
+
+      <ul class="auth-feature-list">
+        <li><i class="fa-solid fa-table"></i> 5 Normalized Tables (3NF)</li>
+        <li><i class="fa-solid fa-key"></i> PK, FK, UNIQUE, NOT NULL, CHECK</li>
+        <li><i class="fa-solid fa-rotate"></i> ACID Transactions</li>
+        <li><i class="fa-solid fa-eye"></i> View: Loan_Summary</li>
+        <li><i class="fa-solid fa-code"></i> Procedure: AddPayment</li>
+        <li><i class="fa-solid fa-bolt"></i> Triggers with Cascade Delete</li>
+        <li><i class="fa-solid fa-magnifying-glass"></i> Joins, Subqueries, Aggregates</li>
+        <li><i class="fa-solid fa-scroll"></i> Query Log</li>
+      </ul>
+
+      <div class="auth-demo-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Demo Login</strong>
+          <span>admin@loanpro.com / admin123</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-box">
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </button>
+          <button class="auth-tab" id="tab-register" onclick="switchTab('register')">
+            <i class="fa-solid fa-user-plus"></i> Register
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form active">
+          <h3>Welcome Back</h3>
+          <p class="auth-subtitle">Sign in to access the LMS</p>
+
+          <div class="field-group">
+            <label for="l-email">Email Address</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="l-email" placeholder="Enter your email" />
+            </div>
+            <span class="field-err" id="err-l-email"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="l-pass">Password</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="l-pass" placeholder="Enter your password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('l-pass',this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-err" id="err-l-pass"></span>
+          </div>
+
+          <div class="field-row-between">
+            <label class="check-label">
+              <input type="checkbox" id="rememberMe" /> Remember me
+            </label>
+            <a href="#" class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+
+          <p class="switch-link">
+            No account? <a href="#" onclick="switchTab('register')">Register here</a>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="auth-form">
+          <h3>Create Admin Account</h3>
+          <p class="auth-subtitle">Set up your LMS access</p>
+
+          <div class="field-group">
+            <label for="r-name">Full Name</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="r-name" placeholder="Your full name" />
+            </div>
+            <span class="field-err" id="err-r-name"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="r-email">Email Address</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="r-email" placeholder="Your email" />
+            </div>
+            <span class="field-err" id="err-r-email"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="r-pass">Password</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="r-pass" placeholder="Minimum 6 characters" />
+              <button type="button" class="pw-toggle" onclick="togglePw('r-pass',this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-err" id="err-r-pass"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="r-confirm">Confirm Password</label>
+            <div class="field-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="r-confirm" placeholder="Re-enter password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('r-confirm',this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-err" id="err-r-confirm"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </button>
+
+          <p class="switch-link">
+            Have an account? <a href="#" onclick="switchTab('login')">Sign in</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
